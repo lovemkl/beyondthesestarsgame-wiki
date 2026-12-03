@@ -1,24 +1,17 @@
 import type { MetadataRoute } from "next";
 import { getAllContentPaths } from "@/lib/content";
-import { routing } from "@/i18n/routing";
+
+const FIXED_LASTMOD = new Date("2026-12-03T00:00:00Z");
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://beyondthesestarsgame.wiki";
-
-  // Static paths that always exist
-  const staticPaths = [ "/catalog","/", "/guide", "/features", "/comparisons", "/faq", "/privacy-policy", "/terms-of-service", "/copyright", "/about"];
-
-  // Dynamic paths: scan actual MDX content files
+  const staticPaths = ["/", "/guide", "/features", "/comparisons"];
   const contentPaths = await getAllContentPaths("en");
   const dynamicPaths = contentPaths.map((item) => `/${[item.contentType, ...item.slug].join("/")}`);
+  const paths = Array.from(new Set([...staticPaths, ...dynamicPaths]));
 
-  const paths = [...staticPaths, ...dynamicPaths];
-
-    // en-only sitemap: es/pt/de locales are nav-only skeletons (thin-content guard)
   return paths.map((path) => ({
-      url: `${siteUrl}${path === "/" ? "" : path}`,
-      lastModified: new Date(),
-      changeFrequency: path === "/" ? ("daily" as const) : ("weekly" as const),
-      priority: path === "/" ? 1 : path === "/guide" ? 0.8 : 0.6,
+    url: `${siteUrl}${path === "/" ? "" : path}`,
+    lastModified: FIXED_LASTMOD,
   }));
 }

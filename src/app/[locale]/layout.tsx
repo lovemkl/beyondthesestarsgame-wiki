@@ -28,11 +28,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const image = `${siteUrl}/images/hero.webp`;
   return {
     metadataBase: new URL(siteUrl),
+    icons: { icon: "/favicon.ico", apple: "/apple-touch-icon.png" },
+    manifest: "/manifest.json",
     title: { default: "Beyond These Stars Wiki", template: "%s" },
     description: "Fan wiki for Beyond These Stars, the space-whale city builder by Balancing Monkey Games — beginner guides, city layout tips, resource and supply chain mechanics, Kewa the space whale and the 1.0 launch.",
     openGraph: { type: "website", locale, url: siteUrl, siteName: "Beyond These Stars Wiki", images: [{ url: image }] },
     twitter: { card: "summary_large_image", images: [image] },
-    alternates: { canonical: siteUrl, languages: { en: siteUrl, es: siteUrl + "/es", pt: siteUrl + "/pt", de: siteUrl + "/de", "x-default": siteUrl } },
   };
 }
 

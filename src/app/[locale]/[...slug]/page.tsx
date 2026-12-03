@@ -16,9 +16,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://beyondthesestarsgam
 type Messages = typeof en;
 
 function languageAlternates(pathname: string) {
-  const langs = Object.fromEntries(routing.locales.map((locale) => [locale, locale === "en" ? pathname : `/${locale}${pathname}`]));
-  langs["x-default"] = routing.defaultLocale === "en" ? pathname : `/${routing.defaultLocale}${pathname}`;
-  return langs;
+  return { en: pathname, "x-default": pathname };
 }
 
 export async function generateStaticParams() {
@@ -43,7 +41,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   if (!item) return { title: "Not Found" };
   const pathname = `/${contentType}/${articleSlug.join("/")}`;
   const image = item.metadata.image?.startsWith("http") ? item.metadata.image : `${siteUrl}${item.metadata.image ?? "/images/hero.webp"}`;
-  return { title: `${item.metadata.title} — Beyond These Stars`, description: item.metadata.description, alternates: { canonical: pathname, languages: languageAlternates(pathname) }, openGraph: { type: "article", title: item.metadata.title, description: item.metadata.description, url: `${siteUrl}${pathname}`, images: [image] }, twitter: { card: "summary_large_image", images: [image] } };
+  const fullTitle = item.metadata.title.toLowerCase().includes("beyond these stars") || item.metadata.title.length > 44 ? item.metadata.title : `${item.metadata.title} — Beyond These Stars`;
+  return { title: fullTitle, description: item.metadata.description, alternates: { canonical: pathname, languages: languageAlternates(pathname) }, openGraph: { type: "article", title: item.metadata.title, description: item.metadata.description, url: `${siteUrl}${pathname}`, images: [image] }, twitter: { card: "summary_large_image", images: [image] } };
 }
 
 export default async function SlugPage({ params }: { params: Promise<{ locale: Locale; slug: string[] }> }) {
