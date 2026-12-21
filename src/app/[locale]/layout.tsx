@@ -6,6 +6,7 @@ import { getMessages } from "next-intl/server";
 import { NextIntlClientProvider } from "next-intl";
 import { notFound } from "next/navigation";
 import { ThemeProvider } from "next-themes";
+import { THEME_INITIALIZER, THEME_SETTINGS } from "@/lib/theme-initializer";
 import { JsonLd, SiteFooter, SiteHeader } from "@/components/site";
 import { SidebarAds, StickyAd } from "@/components/ads/SidebarAds";
 import { routing } from "@/i18n/routing";
@@ -52,8 +53,11 @@ export default async function LocaleLayout({ children, params }: { children: Rea
 
   return (
     <html lang={locale} className={`${inter.variable} ${display.variable}`} suppressHydrationWarning>
+      <head>
+        <script id="site-theme-initializer" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: THEME_INITIALIZER }} />
+      </head>
       <body className="min-h-screen bg-background font-sans text-foreground antialiased">
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
+        <ThemeProvider {...THEME_SETTINGS} scriptProps={{ type: "text/plain" }}>
           <NextIntlClientProvider messages={messages}>
             <JsonLd data={organization} />
             <SiteHeader locale={locale} />

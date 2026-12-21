@@ -16,6 +16,7 @@ const nextConfig = {
   output: "standalone",
   async redirects() {
     return [
+      { source: "/:path*", has: [{ type: "host", value: "www\\.beyondthesestarsgame\\.wiki" }], destination: "https://beyondthesestarsgame.wiki/:path*", permanent: true },
       { source: "/es", destination: "/", permanent: true },
       { source: "/pt", destination: "/", permanent: true },
       { source: "/de", destination: "/", permanent: true },
