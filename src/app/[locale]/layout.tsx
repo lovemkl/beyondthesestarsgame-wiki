@@ -8,8 +8,9 @@ import { notFound } from "next/navigation";
 import { ThemeProvider } from "next-themes";
 import { THEME_INITIALIZER, THEME_SETTINGS } from "@/lib/theme-initializer";
 import { JsonLd, SiteFooter, SiteHeader } from "@/components/site";
+import { getDynamicNavigation } from "@/lib/content";
 import { SidebarAds, StickyAd } from "@/components/ads/SidebarAds";
-import { routing } from "@/i18n/routing";
+import { routing, type Locale } from "@/i18n/routing";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 const display = Comfortaa({ weight: "400", subsets: ["latin"], variable: "--font-display" });
@@ -64,7 +65,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
             <SidebarAds />
             <StickyAd />
             {children}
-            <SiteFooter locale={locale} />
+            <SiteFooter locale={locale} navGroups={getDynamicNavigation(locale as Locale)} />
           </NextIntlClientProvider>
         </ThemeProvider>
 
